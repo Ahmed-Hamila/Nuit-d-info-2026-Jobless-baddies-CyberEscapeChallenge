@@ -22,6 +22,7 @@ interface ClearanceShellProps {
   activeTab?: "briefing" | "stage-1" | "stage-2" | "stage-3" | "welcome";
   children: React.ReactNode;
   footerSlot?: React.ReactNode;
+  topCommentMarkup?: string;
 }
 
 const STAGES_META: Array<{
@@ -63,6 +64,7 @@ export function ClearanceShell({
   activeTab,
   children,
   footerSlot,
+  topCommentMarkup,
 }: ClearanceShellProps) {
   const router = useRouter();
   const {
@@ -95,6 +97,13 @@ export function ClearanceShell({
 
   return (
     <div className={styles.shell}>
+      {topCommentMarkup && (
+        <div
+          aria-hidden="true"
+          style={{ display: "contents" }}
+          dangerouslySetInnerHTML={{ __html: topCommentMarkup }}
+        />
+      )}
       <div className={styles.scanlineOverlay} aria-hidden="true" />
 
       <header className={styles.hudHeader}>

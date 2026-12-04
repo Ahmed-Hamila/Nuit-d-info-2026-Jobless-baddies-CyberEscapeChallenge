@@ -150,6 +150,10 @@ export default function Stage2NothingIsHiddenPage() {
     <ClearanceShell
       requiredStage={2}
       activeTab="stage-2"
+      // Seal 2: HTML comment at the very top of the page on its own source line
+      topCommentMarkup={
+        "\n<!-- [BLACK_GALLERY_COLLECTOR_NODE] Legacy debug comment left in markup — Access seal: M0N4L1S4 -->\n"
+      }
       // Seal 1: small print in the page footer
       footerSlot={
         <span className={`${styles.monoText} text-[10px] text-[#666c78]`}>
@@ -157,16 +161,6 @@ export default function Stage2NothingIsHiddenPage() {
         </span>
       }
     >
-      {/* Seal 2: HTML comment near the top of the page (visible in View Source & Inspect Element) */}
-      <div
-        aria-hidden="true"
-        style={{ display: "contents" }}
-        dangerouslySetInnerHTML={{
-          __html:
-            "<!-- [BLACK_GALLERY_COLLECTOR_NODE] Legacy debug comment left in markup — Access seal: M0N4L1S4 -->",
-        }}
-      />
-
       {/* Seal 3: data-access-key attribute on an invisible element */}
       <div
         hidden

@@ -125,42 +125,6 @@
   overflow: hidden;
 }
 
-/* Stage 3 — Police recovery stamp on recovered artworks */
-.recoveredCard {
-  filter: grayscale(0.88) contrast(0.92);
-  opacity: 0.78;
-  transition: filter 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
-}
-
-.recoveredCard:hover {
-  opacity: 0.94;
-}
-
-.policeStamp {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-14deg);
-  border: 2.5px solid rgba(225, 78, 78, 0.92);
-  outline: 1px solid rgba(225, 78, 78, 0.48);
-  outline-offset: 3px;
-  background: rgba(18, 8, 10, 0.86);
-  color: #f46d6d;
-  font-family: var(--font-fira-code);
-  font-weight: 700;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: center;
-  padding: 0.4rem 0.75rem;
-  border-radius: 4px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
-  pointer-events: none;
-  z-index: 10;
-  width: max-content;
-  max-width: 90%;
-}
-
 /* Subtle Musée des Possibles recruitment button */
 .invitationButton {
   display: inline-flex;

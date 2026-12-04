@@ -8,12 +8,10 @@ import {
   FileText,
   FolderOpen,
   Network,
-  ShieldAlert,
   Sparkles,
   X,
 } from "lucide-react";
 import styles from "@/features/black-gallery/BlackGallery.module.css";
-import { ArtworkIllustration } from "@/features/black-gallery/components/ArtworkIllustration";
 import { ClearanceShell } from "@/features/black-gallery/components/ClearanceShell";
 import { useBlackGallery } from "@/features/black-gallery/BlackGalleryContext";
 import {
@@ -25,16 +23,11 @@ import { useClandestineAudio } from "@/features/black-gallery/useClandestineAudi
 
 const STAGE_3_REJECTIONS: readonly string[] = [
   "Origin mismatch. Re-read the Directorate's memo carefully—every word eliminates a false trail.",
-  "Incorrect address. Audit custody status, distinguish courier relays from origin hands, and sum total active value.",
+  "Incorrect address. Read every line of each piece's metadata record, distinguish courier relays from origin hands, and sum total held value.",
   "Verification failed. That node does not represent our highest-value active operation.",
 ];
 
 function formatExifDump(item: StolenArtworkCase): string {
-  const statusLine =
-    item.status === "RECOVERED"
-      ? `RECOVERED (${item.recoveredYear}) - Returned to rightful owner`
-      : "ACTIVE - Held in Black Gallery custody";
-
   return [
     `[File]          FileName                  : ${item.catalogCode}.dng`,
     `[File]          ArchiveSHA256             : ${item.sha256Checksum}`,
@@ -44,7 +37,7 @@ function formatExifDump(item: StolenArtworkCase): string {
     `[XMP-bg]        ArtworkTitle              : ${item.title}`,
     `[XMP-bg]        ArtistAttribution         : ${item.artist} (${item.yearCreated})`,
     `[XMP-bg]        PreTheftValuationUSD      : $${item.valuationMillions},000,000 ($${item.valuationMillions}M)`,
-    `[XMP-bg]        CustodyStatus             : ${statusLine}`,
+    `[XMP-bg]        RegistryTags              : ${item.registryTags}`,
     `[XMP-bg]        UploadRoute               : ${item.relayIp} (relay) <- ${item.originIp} (origin)`,
     `[XMP-bg]        CourierRelayIP            : ${item.relayIp}`,
     `[XMP-bg]        OriginIP                  : ${item.originIp}`,
@@ -131,8 +124,8 @@ export default function Stage3StolenCollectionPage() {
               The Stolen Collection
             </h1>
             <p className="text-sm text-[#9fa6b3] mt-1.5 max-w-2xl">
-              Inspect the sixteen archived acquisitions below. Open any piece to audit its
-              case file and forensic metadata, then submit the{" "}
+              Inspect the sixteen archived acquisitions below. Open any piece to examine
+              its dossier and network metadata, then submit the{" "}
               <strong className="text-[#f2efe9]">origin IP address</strong> behind the
               Gallery&apos;s most productive operation.
             </p>
@@ -244,97 +237,76 @@ export default function Stage3StolenCollectionPage() {
           )}
         </section>
 
-        {/* 16-Artwork Gallery Grid (reusing Musée des Possibles dark gallery aesthetic) */}
+        {/* 16-Artwork Gallery Grid — all cards look uniformly active on the surface */}
         <section aria-label="Stolen artworks archive">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {STOLEN_COLLECTION_CASES.map((item) => {
-              const isRecovered = item.status === "RECOVERED";
+            {STOLEN_COLLECTION_CASES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => openCaseFile(item)}
+                className={`${styles.dossierCard} group text-left overflow-hidden flex flex-col justify-between transition-all hover:border-[#ebc864]/65 hover:-translate-y-0.5 cursor-pointer`}
+              >
+                {/* Real Museum Artwork Photograph (no surface badges or recovery stamps) */}
+                <div className="relative aspect-[4/3] w-full bg-[#07090e] border-b border-white/10 overflow-hidden">
+                  <img
+                    src={item.imageSrc}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
 
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => openCaseFile(item)}
-                  className={`${styles.dossierCard} group text-left overflow-hidden flex flex-col justify-between transition-all hover:border-[#ebc864]/65 hover:-translate-y-0.5 cursor-pointer ${
-                    isRecovered ? styles.recoveredCard : ""
-                  }`}
-                >
-                  {/* Framed Artwork Preview + Optional Police Seal Stamp */}
-                  <div className="relative aspect-[16/11] w-full bg-[#07090e] border-b border-white/10 overflow-hidden">
-                    <ArtworkIllustration
-                      motif={item.motif}
-                      accentHue={item.accentHue}
-                      className="transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
+                  <span
+                    className={`${styles.monoText} absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 border border-white/15 text-[10px] text-[#d5d8e0]`}
+                  >
+                    {item.catalogCode}
+                  </span>
+                </div>
 
-                    <span
-                      className={`${styles.monoText} absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 border border-white/15 text-[10px] text-[#d5d8e0]`}
+                {/* Card Summary */}
+                <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h2
+                      className={`${styles.serifTitle} text-base text-[#f5f1e6] group-hover:text-[#ebc864] transition-colors line-clamp-1`}
                     >
-                      {item.catalogCode}
-                    </span>
-
-                    <span
-                      className={`${styles.monoText} absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-semibold ${
-                        isRecovered
-                          ? "bg-[#2a1114]/90 border border-[#e05252]/55 text-[#ff9e9e]"
-                          : "bg-[#10261d]/90 border border-[#4ec994]/45 text-[#8ce6be]"
-                      }`}
-                    >
-                      {isRecovered ? `RECOVERED ${item.recoveredYear}` : "ACTIVE"}
-                    </span>
-
-                    {isRecovered && (
-                      <div className={styles.policeStamp}>
-                        RECOVERED {item.recoveredYear} - returned to owner
-                      </div>
-                    )}
+                      {item.title}
+                    </h2>
+                    <p className="text-xs text-[#9aa0ad] line-clamp-1 mt-0.5">
+                      {item.artist} · {item.yearCreated}
+                    </p>
                   </div>
 
-                  {/* Card Metadata Summary */}
-                  <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+                  <div className="pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-xs">
                     <div>
-                      <h2
-                        className={`${styles.serifTitle} text-base text-[#f5f1e6] group-hover:text-[#ebc864] transition-colors line-clamp-1`}
-                      >
-                        {item.title}
-                      </h2>
-                      <p className="text-xs text-[#9aa0ad] line-clamp-1 mt-0.5">
-                        {item.artist} · {item.yearCreated}
-                      </p>
-                    </div>
-
-                    <div className="pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-xs">
-                      <div>
-                        <span className="text-[10px] uppercase tracking-wider text-[#888f9d] block">
-                          Valuation
-                        </span>
-                        <span className={`${styles.monoText} font-semibold text-[#ebc864]`}>
-                          ${item.valuationMillions}M
-                        </span>
-                      </div>
-
-                      <span
-                        className={`${styles.monoText} inline-flex items-center gap-1 text-[11px] text-[#c8cdd6] group-hover:text-[#ebc864]`}
-                      >
-                        <FolderOpen className="w-3.5 h-3.5" />
-                        <span>Case File</span>
+                      <span className="text-[10px] uppercase tracking-wider text-[#888f9d] block">
+                        Valuation
+                      </span>
+                      <span className={`${styles.monoText} font-semibold text-[#ebc864]`}>
+                        ${item.valuationMillions}M
                       </span>
                     </div>
+
+                    <span
+                      className={`${styles.monoText} inline-flex items-center gap-1 text-[11px] text-[#c8cdd6] group-hover:text-[#ebc864]`}
+                    >
+                      <FolderOpen className="w-3.5 h-3.5" />
+                      <span>Case File</span>
+                    </span>
                   </div>
-                </button>
-              );
-            })}
+                </div>
+              </button>
+            ))}
           </div>
         </section>
       </div>
 
-      {/* Forensic Case File Modal */}
+      {/* Forensic Case File Modal (houses the Originating IP & subtle metadata tags) */}
       {selectedCase && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/82 backdrop-blur-sm"
           onClick={() => setSelectedCase(null)}
         >
           <div
@@ -370,20 +342,16 @@ export default function Stage3StolenCollectionPage() {
               </button>
             </div>
 
-            {/* Artwork Banner */}
-            <div className="relative h-44 rounded-lg overflow-hidden border border-white/10 bg-[#07090e]">
-              <ArtworkIllustration
-                motif={selectedCase.motif}
-                accentHue={selectedCase.accentHue}
+            {/* Real Museum Artwork View */}
+            <div className="relative h-64 sm:h-72 rounded-lg overflow-hidden border border-white/10 bg-[#05070b] flex items-center justify-center">
+              <img
+                src={selectedCase.imageSrc}
+                alt={selectedCase.title}
+                className="w-full h-full object-contain"
               />
-              {selectedCase.status === "RECOVERED" && (
-                <div className={styles.policeStamp}>
-                  RECOVERED {selectedCase.recoveredYear} - returned to owner
-                </div>
-              )}
             </div>
 
-            {/* Structured Forensic Fields */}
+            {/* Valuation & Provenance */}
             <div className="grid sm:grid-cols-2 gap-3.5 text-xs">
               <div className="p-3.5 rounded-lg bg-white/[0.03] border border-white/10 space-y-1">
                 <span className="text-[10px] uppercase tracking-wider text-[#8f96a3] block">
@@ -396,48 +364,45 @@ export default function Stage3StolenCollectionPage() {
 
               <div className="p-3.5 rounded-lg bg-white/[0.03] border border-white/10 space-y-1">
                 <span className="text-[10px] uppercase tracking-wider text-[#8f96a3] block">
-                  Custody Status
+                  Former Collection
                 </span>
-                {selectedCase.status === "RECOVERED" ? (
-                  <span
-                    className={`${styles.monoText} inline-flex items-center gap-1.5 text-sm font-semibold text-[#ff8b8b]`}
-                  >
-                    <ShieldAlert className="w-4 h-4" />
-                    RECOVERED ({selectedCase.recoveredYear})
-                  </span>
-                ) : (
-                  <span
-                    className={`${styles.monoText} text-sm font-semibold text-[#6ee2b0]`}
-                  >
-                    ACTIVE
-                  </span>
-                )}
-              </div>
-
-              <div className="sm:col-span-2 p-3.5 rounded-lg bg-[#07090e] border border-[#d4af37]/30 space-y-1.5">
-                <span className="text-[10px] uppercase tracking-wider text-[#8f96a3] block">
-                  Upload Route (Relay Hop → Origin)
+                <span className="text-xs text-[#d6dbe5] block leading-snug">
+                  {selectedCase.formerCollection}
                 </span>
-                <div
-                  className={`${styles.monoText} text-xs sm:text-sm text-[#f3efe4] flex flex-wrap items-center gap-2`}
-                >
-                  <span className="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-[#b7becb]">
-                    Relay: {selectedCase.relayIp}
-                  </span>
-                  <span className="text-[#ebc864]">←</span>
-                  <span className="px-2 py-0.5 rounded bg-[#d4af37]/12 border border-[#d4af37]/35 text-[#f7e29c]">
-                    Origin: {selectedCase.originIp}
-                  </span>
-                </div>
-              </div>
-
-              <div className="sm:col-span-2 text-[11px] text-[#8f96a3]">
-                Former Provenance:{" "}
-                <span className="text-[#cfd4de]">{selectedCase.formerCollection}</span>
               </div>
             </div>
 
-            {/* View Raw Metadata Toggle (EXIF-style Dump) */}
+            {/* Metadata Area housing Originating IP + subtly embedded Registry Tags ("recovered") */}
+            <div className="p-4 rounded-lg bg-[#07090e] border border-white/12 space-y-2.5">
+              <div
+                className={`${styles.monoText} text-[10px] uppercase tracking-[0.16em] text-[#8f96a3] border-b border-white/[0.07] pb-2`}
+              >
+                Archive &amp; Network Metadata
+              </div>
+
+              <dl
+                className={`${styles.monoText} grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-y-1.5 gap-x-4 text-[11px] sm:text-xs text-[#b8bfcc]`}
+              >
+                <dt className="text-[#7c8494]">Ingest_UTC</dt>
+                <dd>{selectedCase.acquisitionDate}</dd>
+
+                <dt className="text-[#7c8494]">SHA256_Digest</dt>
+                <dd className="truncate">{selectedCase.sha256Checksum}</dd>
+
+                <dt className="text-[#7c8494]">Capture_Device</dt>
+                <dd>{selectedCase.exifCameraModel}</dd>
+
+                <dt className="text-[#7c8494]">Upload_Route</dt>
+                <dd className="text-[#d6dbe5]">
+                  {selectedCase.relayIp} (relay) &lt;- {selectedCase.originIp} (origin)
+                </dd>
+
+                <dt className="text-[#7c8494]">Registry_Tags</dt>
+                <dd className="text-[#9fa7b6]">{selectedCase.registryTags}</dd>
+              </dl>
+            </div>
+
+            {/* Optional Expanded Raw EXIF Dump */}
             <div className="space-y-3 pt-1 border-t border-white/10">
               <button
                 type="button"
@@ -448,12 +413,12 @@ export default function Stage3StolenCollectionPage() {
                 className={`${styles.monoText} inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-white/15 bg-white/[0.04] hover:border-[#ebc864]/50 text-xs text-[#ebc864] transition-colors cursor-pointer`}
               >
                 <Code2 className="w-3.5 h-3.5" />
-                <span>{showRawExif ? "Hide raw metadata" : "View raw metadata"}</span>
+                <span>{showRawExif ? "Hide raw EXIF dump" : "View raw EXIF dump"}</span>
               </button>
 
               {showRawExif && (
                 <pre
-                  className={`${styles.monoText} p-4 rounded-lg bg-[#05070b] border border-white/10 text-[11px] leading-relaxed text-[#b9f6dc] overflow-x-auto`}
+                  className={`${styles.monoText} p-4 rounded-lg bg-[#05070b] border border-white/10 text-[11px] leading-relaxed text-[#b8bfcc] overflow-x-auto`}
                 >
                   {formatExifDump(selectedCase)}
                 </pre>

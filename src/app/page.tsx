@@ -158,13 +158,13 @@ export default function MuseumIntegrationHostPage() {
           <div className="grid md:grid-cols-3 gap-4 text-xs text-[#aeb5c2] leading-relaxed">
             <div className="p-4 rounded-lg bg-black/35 border border-white/10 space-y-1.5">
               <div className={`${styles.monoText} text-[#ebc864] font-semibold`}>
-                1. Copy Feature & Routes
+                1. Copy Feature, Routes &amp; Artworks
               </div>
               <p>
-                Copy <code className="text-white">src/features/black-gallery</code> into{" "}
-                <code className="text-white">apps/web/features/black-gallery</code> and{" "}
-                <code className="text-white">src/app/black-gallery</code> into{" "}
-                <code className="text-white">apps/web/app/black-gallery</code>.
+                Copy <code className="text-white">src/features/black-gallery</code>,{" "}
+                <code className="text-white">src/app/black-gallery</code>, and{" "}
+                <code className="text-white">public/black-gallery</code> into{" "}
+                <code className="text-white">apps/web/</code>.
               </p>
             </div>
 
