@@ -61,14 +61,6 @@
   font-family: var(--font-fira-code);
 }
 
-.marginClue {
-  background: rgba(212, 175, 55, 0.13);
-  border-bottom: 1px dashed rgba(235, 200, 100, 0.72);
-  color: #f8e3a1;
-  padding: 0 4px;
-  border-radius: 3px;
-}
-
 .archivistNote {
   font-family: var(--font-fira-code);
   font-size: 0.76rem;

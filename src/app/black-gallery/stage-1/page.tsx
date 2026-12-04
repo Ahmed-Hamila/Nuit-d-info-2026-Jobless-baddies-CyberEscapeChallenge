@@ -22,7 +22,7 @@ const CIPHERTEXT = "ddn hlz so vantdenj atkj czl egkav";
 
 const STAGE_1_HINTS: readonly string[] = [
   "The two ciphers are the Caesar cipher and the Vigenère cipher.",
-  "The Caesar shift is a number from the document. The Vigenère key is a word from the document. Both are highlighted by the archivist.",
+  "The Caesar shift is a number from the document. The Vigenère key is a word from the document. The archivist's margin notes point to both.",
   "The shift is 5 and the key is FRENCH. Undo the Caesar shift first, then the Vigenère.",
 ];
 
@@ -156,12 +156,9 @@ export default function Stage1FirstImpressionPage() {
                 History rarely rewards sheer numbers unguided by discipline. When studying
                 the early imperial legions of Rome along the Rhine frontier, chroniclers
                 observed that cohesive manipular formations routinely broke tribal
-                coalitions despite facing a{" "}
-                <span className={styles.marginClue}>
-                  five-to-one numerical advantage
-                </span>{" "}
-                in open engagement. Rotating relief lines ensured fresh shields met
-                exhausted chargers at every interval of the press.
+                coalitions despite facing a five-to-one numerical advantage in open
+                engagement. Rotating relief lines ensured fresh shields met exhausted
+                chargers at every interval of the press.
               </p>
 
               {/* Archivist Margin Note 1 */}
@@ -175,17 +172,13 @@ export default function Stage1FirstImpressionPage() {
               {/* Passage 2 */}
               <p className="font-serif">
                 Centuries later, that Classical doctrine of rapid concentration re-emerged
-                across Europe. Under Napoleon,{" "}
-                <span className={styles.marginClue}>French</span> corps marched dispersed
-                along parallel routes and converged only at the decisive hour. From Ulm to
-                Austerlitz, the <span className={styles.marginClue}>French</span>{" "}
-                artillery batteries and <span className={styles.marginClue}>French</span>{" "}
-                voltigeur screens dictated tempo before rival headquarters could assemble
-                their dispatches. Even treatises written in Vienna conceded that{" "}
-                <span className={styles.marginClue}>FRENCH</span> operational signaling—and
-                the speed of <span className={styles.marginClue}>French</span> couriers
-                carrying enciphered orders from Paris—altered continental statecraft as
-                profoundly as cannonry itself.
+                across Europe. Under Napoleon, French corps marched dispersed along
+                parallel routes and converged only at the decisive hour. From Ulm to
+                Austerlitz, the French artillery batteries and French voltigeur screens
+                dictated tempo before rival headquarters could assemble their dispatches.
+                Even treatises written in Vienna conceded that French operational
+                signaling—and the speed of French couriers carrying enciphered orders from
+                Paris—altered continental statecraft as profoundly as cannonry itself.
               </p>
 
               {/* Archivist Margin Note 2 */}
