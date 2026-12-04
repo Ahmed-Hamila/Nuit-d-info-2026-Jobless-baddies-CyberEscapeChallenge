@@ -1,0 +1,196 @@
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(212, 175, 55, 0.08), transparent 44%),
+    radial-gradient(circle at 85% 100%, rgba(212, 175, 55, 0.05), transparent 48%),
+    linear-gradient(180deg, #06070a 0%, #090b10 48%, #06070a 100%);
+  position: relative;
+  overflow-x: clip;
+}
+
+.scanlineOverlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+}
+
+.hudHeader {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(14px);
+  background: rgba(8, 10, 15, 0.86);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.dossierCard {
+  background: linear-gradient(160deg, rgba(16, 20, 29, 0.95), rgba(10, 12, 18, 0.98));
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(235, 200, 100, 0.12);
+  border-radius: 12px;
+}
+
+.parchmentDossier {
+  background: linear-gradient(180deg, #151310 0%, #100e0b 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.65),
+    0 14px 36px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+}
+
+.serifTitle {
+  font-family: var(--font-noto-serif);
+  letter-spacing: -0.01em;
+}
+
+.monoText {
+  font-family: var(--font-fira-code);
+}
+
+.marginClue {
+  background: rgba(212, 175, 55, 0.13);
+  border-bottom: 1px dashed rgba(235, 200, 100, 0.72);
+  color: #f8e3a1;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.archivistNote {
+  font-family: var(--font-fira-code);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #e5c158;
+  border-left: 2px solid rgba(212, 175, 55, 0.65);
+  background: rgba(212, 175, 55, 0.07);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Glitch animation on wrong answers */
+@keyframes glitchShake {
+  0% {
+    transform: translate(0, 0) skewX(0deg);
+    box-shadow: 0 0 0 rgba(224, 82, 82, 0);
+  }
+  15% {
+    transform: translate(-5px, 1px) skewX(-2deg);
+    box-shadow: -3px 0 0 rgba(224, 82, 82, 0.65), 3px 0 0 rgba(212, 175, 55, 0.55);
+  }
+  30% {
+    transform: translate(5px, -1px) skewX(2deg);
+    box-shadow: 3px 0 0 rgba(224, 82, 82, 0.65), -3px 0 0 rgba(90, 180, 255, 0.45);
+  }
+  45% {
+    transform: translate(-4px, 0px) skewX(-1deg);
+  }
+  60% {
+    transform: translate(3px, 1px) skewX(1deg);
+  }
+  80% {
+    transform: translate(-2px, 0px);
+  }
+  100% {
+    transform: translate(0, 0) skewX(0deg);
+    box-shadow: 0 0 0 rgba(224, 82, 82, 0);
+  }
+}
+
+.glitchActive {
+  animation: glitchShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  border-color: rgba(224, 82, 82, 0.85) !important;
+}
+
+/* Stage 2 — Seal 6 hidden strictly in CSS Styles panel via ::before */
+.vaultCrestOrnament {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vaultCrestOrnament::before {
+  content: "S4LV4D0R";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  font-size: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Stage 3 — Police recovery stamp on recovered artworks */
+.recoveredCard {
+  filter: grayscale(0.88) contrast(0.92);
+  opacity: 0.78;
+  transition: filter 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.recoveredCard:hover {
+  opacity: 0.94;
+}
+
+.policeStamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  border: 2.5px solid rgba(225, 78, 78, 0.92);
+  outline: 1px solid rgba(225, 78, 78, 0.48);
+  outline-offset: 3px;
+  background: rgba(18, 8, 10, 0.86);
+  color: #f46d6d;
+  font-family: var(--font-fira-code);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  z-index: 10;
+  width: max-content;
+  max-width: 90%;
+}
+
+/* Subtle Musée des Possibles recruitment button */
+.invitationButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  font-family: var(--font-fira-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d4af37;
+  background: rgba(10, 12, 18, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.12);
+  transition: all 0.22s ease;
+  text-decoration: none;
+}
+
+.invitationButton:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(235, 200, 100, 0.75);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.28);
+  transform: translateY(-1px);
+}
